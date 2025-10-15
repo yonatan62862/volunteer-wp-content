@@ -1,0 +1,57 @@
+/* Top Navigation Bar */
+.top-nav {
+    background-color: #111933;
+    height: 63px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+}
+
+.top-nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    height: 100%;
+    max-width: 1512px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+
+.top-nav-links {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+}
+
+.top-nav-links li a {
+    display: block;
+    padding: 16px 24px 16px;
+    color: #FBFDFF;
+    text-decoration: none;
+    font-family: 'CircularXX', 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    border-bottom: 4px solid transparent;
+    transition: border-color 0.3s, color 0.3s;
+}
+
+.top-nav-links li a:hover {
+    border-bottom: 4px solid #7234C4;
+    color: #B3A6E5;
+}
+
+.top-nav-links li a.active {
+    border-bottom: 4px solid #7234C4;
+}
+
+.top-nav-lang img {
+    width: 113px;
+    height: 56px;
+    object-fit: cover;
+    margin-top: 2px;
+}

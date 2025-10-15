@@ -1,0 +1,123 @@
+/* Footer Styles */
+.site-footer {
+    background: #F9FDFF;
+    padding: 50px 80px;
+    border-top: 1px solid #e0e6ef;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.footer-left .footer-logo {
+    width: 180px;
+    height: auto;
+}
+
+.footer-center {
+    text-align: center;
+    flex: 1;
+    min-width: 300px;
+}
+
+.partnership {
+    font-family: 'CircularXX', 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    color: #00154A;
+    margin-bottom: 8px;
+}
+
+.partner-logo {
+    width: 140px;
+    margin-bottom: 15px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.footer-links a {
+    display: block;
+    font-family: 'CircularXX', 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    color: #00154A;
+    text-decoration: none;
+    margin-bottom: 8px;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: #7234C4;
+}
+
+.footer-right {
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    text-align: left;
+    gap: 10px;
+}
+
+
+.follow-text {
+    font-family: 'CircularXX', 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    color: #00154A;
+    margin-bottom: 8px;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.social-icons a {
+    width: 36px;
+    height: 36px;
+    background: #7234C4;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.social-icons img {
+    width: 32px;
+    height: 32px;
+}
+
+.social-icons a:hover {
+    background: #5d29a3;
+}
+
+@media (max-width: 768px) {
+    .site-footer {
+        padding: 40px 20px;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-right {
+        text-align: center;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+}
