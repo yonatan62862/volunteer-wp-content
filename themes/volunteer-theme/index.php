@@ -19,14 +19,68 @@
 
 <main class="itinerary-container">
 
+  <form method="get" class="itinerary-filters" action="">
+    <input type="text" name="s" placeholder="Search itinerary..." value="<?php echo get_search_query(); ?>">
+
+    <?php
+    $categories = get_terms(array('taxonomy' => 'itinerary_category', 'hide_empty' => false));
+    ?>
+    <select name="itinerary_category">
+      <option value="">All Categories</option>
+      <?php foreach ($categories as $cat): ?>
+      <option value="<?php echo esc_attr($cat->slug); ?>" 
+      <?php selected(isset($_GET['itinerary_category']) ? $_GET['itinerary_category'] : '', $cat->slug); ?>>
+          <?php echo $cat->name; ?>
+        </option>
+      <?php endforeach; ?>
+    </select>
+
+    <?php
+    $regions = get_terms(array('taxonomy' => 'itinerary_region', 'hide_empty' => false));
+    ?>
+    <select name="itinerary_region">
+      <option value="">All Regions</option>
+      <?php foreach ($regions as $region): ?>
+      <option value="<?php echo esc_attr($region->slug); ?>" 
+      <?php selected(isset($_GET['itinerary_region']) ? $_GET['itinerary_region'] : '', $region->slug); ?>>
+          <?php echo $region->name; ?>
+        </option>
+      <?php endforeach; ?>
+    </select>
+
+    <button type="submit">Filter</button>
+  </form>
+
+
   <?php
-  $args = array(
-    'post_type' => 'itinerary_day',
-    'posts_per_page' => -1,
-    'meta_key' => 'day_number',
-    'orderby' => 'meta_value_num',
-    'order' => 'ASC'
+$args = array(
+  'post_type' => 'itinerary_day',
+  'posts_per_page' => -1,
+  'meta_key' => 'day_number',
+  'orderby' => 'meta_value_num',
+  'order' => 'ASC',
+);
+
+if (!empty($_GET['s'])) {
+  $args['s'] = sanitize_text_field($_GET['s']);
+}
+
+if (!empty($_GET['itinerary_category'])) {
+  $args['tax_query'][] = array(
+    'taxonomy' => 'itinerary_category',
+    'field'    => 'slug',
+    'terms'    => sanitize_text_field($_GET['itinerary_category']),
   );
+}
+
+if (!empty($_GET['itinerary_region'])) {
+  $args['tax_query'][] = array(
+    'taxonomy' => 'itinerary_region',
+    'field'    => 'slug',
+    'terms'    => sanitize_text_field($_GET['itinerary_region']),
+  );
+}
+
 
   $days = new WP_Query($args);
 

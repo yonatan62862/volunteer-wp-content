@@ -72,4 +72,35 @@ function register_theme_options_page() {
   }
 }
 
+
+function register_itinerary_taxonomies() {
+  
+  register_taxonomy(
+    'itinerary_category',
+    'itinerary_day',
+    array(
+      'label' => 'Itinerary Categories',
+      'rewrite' => array('slug' => 'itinerary-category'),
+      'hierarchical' => true, 
+      'show_admin_column' => true,
+      'show_ui' => true,
+      'show_in_rest' => true, 
+    )
+  );
+
+  register_taxonomy(
+    'itinerary_region',
+    'itinerary_day',
+    array(
+      'label' => 'Regions',
+      'rewrite' => array('slug' => 'region'),
+      'hierarchical' => true, 
+      'show_admin_column' => true,
+      'show_ui' => true,
+      'show_in_rest' => true,
+    )
+  );
+}
+add_action('init', 'register_itinerary_taxonomies');
+
 ?>
